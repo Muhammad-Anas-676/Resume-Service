@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Resume Service | Delivered in 2 Hours</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --bg-body: #0a0f1c;       /* Dark Background */
+            --bg-card: #151f32;       /* Card Background */
+            --primary: #3b82f6;       /* Blue */
+            --accent: #6366f1;        /* Indigo */
+            --gold: #f59e0b;          /* Gold for Premium */
+            --text-main: #f8fafc;     /* White Text */
+            --text-muted: #94a3b8;    /* Gray Text */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 2. HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top center, #1e293b 0%, #0a0f1c 70%);
+            padding: 20px;
+        }
+
+        /* Glow Effect Behind Text */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            filter: blur(180px);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: 0;
+            top: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.6);
+        }
+
+        /* --- 3. LAYOUT & GRID (Restricted to 2 Columns) --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .category-wrapper {
+            margin-bottom: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            max-width: 900px; /* Aligns with the grid width */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-title h2 { font-size: 2rem; color: #fff; }
+        .header-title span { color: var(--text-muted); font-size: 0.95rem; display: block; margin-top: 5px; }
+
+        .price-display { text-align: right; }
+        .price-display .amount { font-size: 2.2rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+        .price-display .label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* --- THE GRID CONFIGURATION --- */
+        .grid {
+            display: grid;
+            /* Force 2 Columns exactly */
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px;
+            /* Limit width so cards aren't too wide */
+            max-width: 900px; 
+            margin: 0 auto;
+        }
+
+        /* --- 4. RESUME CARD (SQUARE) --- */
+        .resume-card {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1 / 1; /* Perfect Square */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .resume-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .img-box { width: 100%; height: 100%; }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.6s ease;
+            opacity: 0.9;
+        }
+
+        .resume-card:hover .img-box img {
+            transform: scale(1.1);
+            opacity: 0.3; /* Darken to show button */
+        }
+
+        /* Overlay */
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .resume-card:hover .card-overlay { opacity: 1; }
+
+        .template-id {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        .resume-card:hover .template-id { transform: translateY(0); }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+        .resume-card:hover .whatsapp-btn { transform: translateY(0); }
+
+        /* Premium Colors */
+        .premium-text { color: var(--gold) !important; }
+        .premium-border { border-bottom-color: var(--gold); }
+
+        /* --- 5. FOOTER & SIGNATURE --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: #05080f;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .made-by {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .made-by span { color: var(--primary); }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr; /* 1 Column on Mobile */
+                max-width: 100%;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .section-header { flex-direction: column; text-align: center; }
+            .price-display { text-align: center; margin-top: 10px; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-bolt"></i> Ready in 2 Hours</div>
+            <h1>Your Next Job is Waiting.<br>Don't Let a Bad Resume Stop You.</h1>
+            <p>
+                Recruiters scan resumes in 6 seconds. Make yours unforgettable with our ATS-optimized designs.
+                <br><strong>Order now and receive your resume in just 2 hours!</strong>
+            </p>
+            <a href="#templates" class="cta-btn">View Designs</a>
+        </div>
+    </header>
+
+    <main id="templates" class="container">
+
+        <!-- ==============================================
+             Category 1: FRESHIE (4 Items)
+             Pattern:
+             ⬛ ⬛
+             ⬛ ⬛
+             ============================================== -->
+        <div class="category-wrapper">
+            <div class="section-header">
+                <div class="header-title">
+                    <h2>Freshie Starter</h2>
+                    <span>Best for Students & Interns</span>
+                </div>
+                <div class="price-display">
+                    <div class="label">Fixed Price</div>
+                    <div class="amount">Rs. 149</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- 1 -->
+                <div class="resume-card" onclick="order('FRESHIE-01')">
+                    <div class="img-box">
+                        <img src="Basic1.png" alt="Design 1">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">FRESHIE-01</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="resume-card" onclick="order('FRESHIE-02')">
+                    <div class="img-box">
+                        <img src="Basic2.png" alt="Design 2">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">FRESHIE-02</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="resume-card" onclick="order('FRESHIE-03')">
+                    <div class="img-box">
+                        <img src="Basic3.png" alt="Design 3">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">FRESHIE-03</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="resume-card" onclick="order('FRESHIE-04')">
+                    <div class="img-box">
+                        <img src="Basic4.png" alt="Design 4">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">FRESHIE-04</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==============================================
+             Category 2: PRO (3 Items)
+             Pattern:
+             ⬛ ⬛
+             ⬛ 
+             ============================================== -->
+        <div class="category-wrapper">
+            <div class="section-header">
+                <div class="header-title">
+                    <h2 style="color: var(--primary);">Pro Professional</h2>
+                    <span>For Experienced Candidates</span>
+                </div>
+                <div class="price-display">
+                    <div class="label">Best Seller</div>
+                    <div class="amount" style="color: var(--primary);">Rs. 249</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- 1 -->
+                <div class="resume-card" onclick="order('PRO-01')">
+                    <div class="img-box">
+                        <img src="mid1.png" alt="Pro 1">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">PRO-01</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="resume-card" onclick="order('PRO-02')">
+                    <div class="img-box">
+                        <img src="mid2.png" alt="Pro 2">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">PRO-02</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="resume-card" onclick="order('PRO-03')">
+                    <div class="img-box">
+                        <img src="mid3.png" alt="Pro 3">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">PRO-03</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==============================================
+             Category 3: EXECUTIVE (5 Items)
+             Pattern:
+             ⬛ ⬛
+             ⬛ ⬛
+             ⬛ 
+             ============================================== -->
+        <div class="category-wrapper">
+            <div class="section-header premium-border">
+                <div class="header-title">
+                    <h2 class="premium-text">Executive Premium</h2>
+                    <span>High-end Designs for Leaders</span>
+                </div>
+                <div class="price-display">
+                    <div class="label premium-text">Premium</div>
+                    <div class="amount premium-text">Rs. 399</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- 1 -->
+                <div class="resume-card" onclick="order('EXEC-01')">
+                    <div class="img-box">
+                        <img src="high1.png" alt="Exec 1">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">EXEC-01</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="resume-card" onclick="order('EXEC-02')">
+                    <div class="img-box">
+                        <img src="high2.png" alt="Exec 2">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">EXEC-02</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="resume-card" onclick="order('EXEC-03')">
+                    <div class="img-box">
+                        <img src="high3.png" alt="Exec 3">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">EXEC-03</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="resume-card" onclick="order('EXEC-04')">
+                    <div class="img-box">
+                        <img src="high4.png" alt="Exec 4">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">EXEC-04</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="resume-card" onclick="order('EXEC-05')">
+                    <div class="img-box">
+                        <img src="high5.png" alt="Exec 5">
+                    </div>
+                    <div class="card-overlay">
+                        <div class="template-id">EXEC-05</div>
+                        <button class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Select</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="made-by">Made by <span>Anas</span></div>
+        <p style="color: #64748b;"> Built with focus, delivered with care.</p>
+        <p style="color: #64748b;">"Thanks for scrolling, now let’s build your future together."</p>
+    </footer>
+
+    <script>
+        function order(id) {
+            const phone = "923350879755";
+            const text = `Hello,  I hope you're doing well.  
+I'm interested in one of your resume templates and would like to proceed with template *${id}*.
+
+Kindly confirm the delivery time and let me know if you need any specific information from my side.  
+Thank you!.`;
+
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
